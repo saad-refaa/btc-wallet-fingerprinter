@@ -1,0 +1,171 @@
+{
+  "metadata": {
+    "path": "C:\\Users\\ENG Saad\\Desktop\\btc-wallet-fingerprinter\\sample_plugin.py",
+    "name": "sample_plugin.py",
+    "size": 954,
+    "format": "Raw/Unknown",
+    "architecture": "unknown",
+    "sha256": "100eabe8b19b5c05f4ab30fe12547d45936b8b1cd20d0bc12b27e6023becd069",
+    "md5": "b3bca0c62ae8b5db0aa8a3f4998cda81",
+    "entropy": 4.573404
+  },
+  "format_metadata": {},
+  "strings": [
+    {
+      "offset": 0,
+      "encoding": "ascii",
+      "value": "# BTC-Forensics-Engine v3.4 - sample plugin"
+    },
+    {
+      "offset": 44,
+      "encoding": "ascii",
+      "value": "# Defines a custom wallet signature for a hypothetical \"CustomWallet X\"."
+    },
+    {
+      "offset": 117,
+      "encoding": "ascii",
+      "value": "EXTRA_SIGNATURES = ["
+    },
+    {
+      "offset": 138,
+      "encoding": "ascii",
+      "value": "    {"
+    },
+    {
+      "offset": 144,
+      "encoding": "ascii",
+      "value": "        \"wallet\": \"CustomWallet X (Rust)\","
+    },
+    {
+      "offset": 187,
+      "encoding": "ascii",
+      "value": "        \"version_range\": \"1.0 - 2.5\","
+    },
+    {
+      "offset": 225,
+      "encoding": "ascii",
+      "value": "        \"language\": \"Rust\","
+    },
+    {
+      "offset": 253,
+      "encoding": "ascii",
+      "value": "        \"release_date\": (2021, 5, 1),"
+    },
+    {
+      "offset": 291,
+      "encoding": "ascii",
+      "value": "        \"traits\": {"
+    },
+    {
+      "offset": 311,
+      "encoding": "ascii",
+      "value": "            \"locktime_zero_pre_09\": False,"
+    },
+    {
+      "offset": 354,
+      "encoding": "ascii",
+      "value": "            \"uncompressed_keys_pre_2012\": False,"
+    },
+    {
+      "offset": 403,
+      "encoding": "ascii",
+      "value": "            \"sequence_final_minus_1\": True,"
+    },
+    {
+      "offset": 447,
+      "encoding": "ascii",
+      "value": "            \"bip69_noncompliant\": False,"
+    },
+    {
+      "offset": 488,
+      "encoding": "ascii",
+      "value": "            \"low_s_signature\": True,"
+    },
+    {
+      "offset": 525,
+      "encoding": "ascii",
+      "value": "            \"bech32_native\": True,"
+    },
+    {
+      "offset": 560,
+      "encoding": "ascii",
+      "value": "        },"
+    },
+    {
+      "offset": 571,
+      "encoding": "ascii",
+      "value": "        \"source_refs\": ["
+    },
+    {
+      "offset": 596,
+      "encoding": "ascii",
+      "value": "            \"CustomWallet X src/signer.rs\","
+    },
+    {
+      "offset": 640,
+      "encoding": "ascii",
+      "value": "            \"CustomWallet X src/tx.rs - BIP-69 sort\","
+    },
+    {
+      "offset": 694,
+      "encoding": "ascii",
+      "value": "        ],"
+    },
+    {
+      "offset": 705,
+      "encoding": "ascii",
+      "value": "        \"ghidra_functions\": ["
+    },
+    {
+      "offset": 735,
+      "encoding": "ascii",
+      "value": "            \"sign_transaction\", \"finalize_psbt\","
+    },
+    {
+      "offset": 784,
+      "encoding": "ascii",
+      "value": "        ],"
+    },
+    {
+      "offset": 795,
+      "encoding": "ascii",
+      "value": "        \"byte_patterns\": ["
+    },
+    {
+      "offset": 822,
+      "encoding": "ascii",
+      "value": "            \"version=2\", \"bech32 outputs\","
+    },
+    {
+      "offset": 865,
+      "encoding": "ascii",
+      "value": "        ],"
+    },
+    {
+      "offset": 876,
+      "encoding": "ascii",
+      "value": "    },"
+    },
+    {
+      "offset": 886,
+      "encoding": "ascii",
+      "value": "EXTRA_RELEASE_DATES = {"
+    },
+    {
+      "offset": 910,
+      "encoding": "ascii",
+      "value": "    \"CustomWallet X (Rust)\": (2021, 5, 1),"
+    }
+  ],
+  "indicators": [
+    "unrecognized-container-or-data-file"
+  ],
+  "reverse_engineering": {
+    "recommended_tools": [
+      "Identify the container format",
+      "Load a copy in a static analysis tool",
+      "Correlate strings with code references"
+    ],
+    "execution": "static-only"
+  }
+}

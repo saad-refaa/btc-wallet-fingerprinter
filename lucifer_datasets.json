@@ -1,0 +1,18 @@
+{
+  "verified-spend-pair-17eSZiv": {
+    "label": "Verified 2011 spend pair :: 17eSZivDJpuJp9TxezTXVxkgLbsr3XZM1i",
+    "search_profile": "Deterministic differential audit",
+    "t_fund": "1300843049",
+    "creation_date": "2011-03-23",
+    "funding_txid": "beb12c8e838b23d3b0fba0f180d68ec75b4c69b36526c93fc9c4f8ffd459c617",
+    "spend1_txid": "56809a7908a051ad9112de2ac50870195eee1b97c330c2784e562738d17d5442",
+    "spend2_txid": "7e42304ed68e814d6db46697d06b0d15658491af621a8f5693732f2ecd5c6975",
+    "raw1": "",
+    "raw2": "",
+    "r1": "7579d9058824f98b5eb87e4fcb0b34438748c6a4f99aac034506b1afa7064bb0",
+    "s1": "a4db5d2c6ac16e4cca2ac5f89b2dca60cac3f48828fc46cf72ed17f09986a233",
+    "r2": "46bc90034fb9e88c374b53cd5f982dc27a48e2a8d33df85373dc2bc78a690b32",
+    "s2": "b3776a235730626186fdd7d444c1b31a5d9c61d3a01bf0aa45d7d6593f8b8725",
+    "pubkey": "04dc2f6ef3189205ccbe71848160ab99fe7d8c84e101b6162746bfbf3e07eca9f337beac488621cd920c6fea2d2ff84070b5ba6e138fa6b12df5509673994276c9"
+  }
+}

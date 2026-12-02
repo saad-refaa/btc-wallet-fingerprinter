@@ -1,0 +1,183 @@
+{
+  "creation_date": "2011-03-22",
+  "funding_txid": "c904a33ac3fa6fd2f7be967bedea371cbbddae4941b5f3ce41c05f80cb52d8fd",
+  "spending_txid_1": "56809a7908a051ad9112de2ac50870195eee1b97c330c2784e562738d17d5442",
+  "spending_txid_2": "7e42304ed68e814d6db46697d06b0d15658491af621a8f5693732f2ecd5c6975",
+  "chain_timeline": {
+    "T_fund": 1300835849,
+    "T_fund_str": "2011-03-22 23:17:29 UTC",
+    "T_spend1": 1303605650,
+    "T_spend1_str": "2011-04-24 00:40:50 UTC",
+    "T_spend2": 1303605650,
+    "T_spend2_str": "2011-04-24 00:40:50 UTC",
+    "creation_date": "2011-03-22",
+    "window_seconds": 2769801,
+    "window_days": 32.1,
+    "funding_block_height": 114581,
+    "spend1_block_height": 119847,
+    "spend2_block_height": 119847
+  },
+  "nonce_reuse_check": {
+    "r1": "0x7579d9058824f98b5eb87e4fcb0b34438748c6a4f99aac034506b1afa7064bb0",
+    "s1": "0xa4db5d2c6ac16e4cca2ac5f89b2dca60cac3f48828fc46cf72ed17f09986a233",
+    "z1": "0xde5c53846c793b926f65e9a20ec73e957558d7c64dbdb3c756ca354452c2d1e7",
+    "r2": "0x46bc90034fb9e88c374b53cd5f982dc27a48e2a8d33df85373dc2bc78a690b32",
+    "s2": "0xb3776a235730626186fdd7d444c1b31a5d9c61d3a01bf0aa45d7d6593f8b8725",
+    "z2": "0x2dc59a4f1f4ae360edadf7dc8cfc5352e9e78680f76011504ff55a73f8c5faa0",
+    "signature_records": [
+      {
+        "r": 53135889607175021042005952258819333332539145199938903783713585911397521705904,
+        "s": 74566889734732734495423819639990801991833020944800173009356613529791237628467,
+        "txid": "56809a7908a051ad9112de2ac50870195eee1b97c330c2784e562738d17d5442",
+        "input_index": 0
+      },
+      {
+        "r": 31995060589756910600100106703712570353215143536757812124636744327363541142322,
+        "s": 81174987235006277926048817179516004431325180359482550510779057896901801903909,
+        "txid": "7e42304ed68e814d6db46697d06b0d15658491af621a8f5693732f2ecd5c6975",
+        "input_index": 0
+      }
+    ],
+    "r_match": false,
+    "key_recovered": false,
+    "recovered_key_hex": "",
+    "recovered_key_valid": false,
+    "severity": "SAFE",
+    "detail": "r1 != r2: no nonce reuse detected (different k values used)."
+  },
+  "cross_tx_fingerprint": {
+    "spend1_traits": {
+      "pubkey_type": "uncompressed",
+      "pubkey_hex": "04dc2f6ef3189205ccbe71848160ab99fe7d8c84e101b6162746bfbf3e07eca9f337beac488621cd920c6fea2d2ff84070b5ba6e138fa6b12df5509673994276c9",
+      "pubkey_prefix": "0x04",
+      "is_low_s": false,
+      "r_hex": "7579d9058824f98b5eb87e4fcb0b34438748c6a4f99aac034506b1afa7064bb0",
+      "s_hex": "00a4db5d2c6ac16e4cca2ac5f89b2dca60cac3f48828fc46cf72ed17f09986a233",
+      "sig_length": 72
+    },
+    "spend2_traits": {
+      "pubkey_type": "uncompressed",
+      "pubkey_hex": "04dc2f6ef3189205ccbe71848160ab99fe7d8c84e101b6162746bfbf3e07eca9f337beac488621cd920c6fea2d2ff84070b5ba6e138fa6b12df5509673994276c9",
+      "pubkey_prefix": "0x04",
+      "is_low_s": false,
+      "r_hex": "46bc90034fb9e88c374b53cd5f982dc27a48e2a8d33df85373dc2bc78a690b32",
+      "s_hex": "00b3776a235730626186fdd7d444c1b31a5d9c61d3a01bf0aa45d7d6593f8b8725",
+      "sig_length": 72
+    },
+    "consistent_pubkey_type": true,
+    "consistent_low_s": true,
+    "consistent_prefix": true,
+    "both_high_s": true,
+    "both_uncompressed": true,
+    "verdict": "EXCLUSIVE_BITCOIN_QT",
+    "detail": "PubKey type consistent: uncompressed; High-S signatures in BOTH txs (pre-BIP-62 / OpenSSL 0.9.8); EXCLUSIVE BINDING: Uncompressed + High-S \u2192 Bitcoin-Qt / OpenSSL 0.9.8"
+  },
+  "re_blueprint": {
+    "strategies": [
+      {
+        "phase": 1,
+        "name": "Time-Window Search Space",
+        "detail": "Brute-force search space: 2,769,801 seconds (32.1 days) from 2011-03-22 23:17:29 UTC -> 2011-04-24 00:40:50 UTC."
+      },
+      {
+        "phase": 2,
+        "name": "Nonce Reuse Check: SAFE",
+        "detail": "r1 != r2: no nonce reuse detected (different k values used)."
+      },
+      {
+        "phase": 3,
+        "name": "Cross-Tx Fingerprint: EXCLUSIVE_BITCOIN_QT",
+        "detail": "PubKey type consistent: uncompressed; High-S signatures in BOTH txs (pre-BIP-62 / OpenSSL 0.9.8); EXCLUSIVE BINDING: Uncompressed + High-S \u2192 Bitcoin-Qt / OpenSSL 0.9.8"
+      },
+      {
+        "phase": 4,
+        "name": "EXCLUSIVE BINDING: Bitcoin-Qt Identified",
+        "detail": "Both spending txs use uncompressed keys (0x04 prefix) AND High-S signatures (post-OpenSSL 0.9.8 pre-BIP-62). This exclusively binds to Bitcoin-Qt / Satoshi Client running on OpenSSL 0.9.8.",
+        "confidence": "97%+"
+      }
+    ],
+    "verdict": "EXCLUSIVE_BITCOIN_QT"
+  },
+  "space_collapse": {
+    "der_analysis": {
+      "constraints": [
+        {
+          "txid": "56809a7908a051ad9112de2ac50870195eee1b97c330c2784e562738d17d5442",
+          "input_index": 0,
+          "r_byte_len": 32,
+          "s_byte_len": 32,
+          "r_first_byte": "0x75",
+          "s_first_byte": "0xa4",
+          "r_msb_set": false,
+          "s_msb_set": true,
+          "is_high_s": true,
+          "k_max_bits": 255,
+          "k_min_bits": 256,
+          "bits_constrained": 1,
+          "entropy_reduction": "2^1"
+        },
+        {
+          "txid": "7e42304ed68e814d6db46697d06b0d15658491af621a8f5693732f2ecd5c6975",
+          "input_index": 0,
+          "r_byte_len": 32,
+          "s_byte_len": 32,
+          "r_first_byte": "0x46",
+          "s_first_byte": "0xb3",
+          "r_msb_set": false,
+          "s_msb_set": true,
+          "is_high_s": true,
+          "k_max_bits": 255,
+          "k_min_bits": 256,
+          "bits_constrained": 1,
+          "entropy_reduction": "2^1"
+        }
+      ],
+      "total_constraints": 2,
+      "combined_reduction": 2
+    },
+    "tick_quantization": {
+      "total_seconds": 86401,
+      "naive_space_microseconds": 66442369000000,
+      "quantized_space_ticks": 4252311616,
+      "reduction_factor": 15625.0,
+      "naive_label": "86,401 sec * 1,000,000 us * 769 PIDs",
+      "quantized_label": "86,401 sec * 64 ticks * 769 PIDs",
+      "savings": "66,438,116,688,384 candidates eliminated"
+    },
+    "keypool_estimate": {
+      "keypool_index": null,
+      "delay_seconds": 4649,
+      "pool_refill": false,
+      "strict_enforced": true,
+      "note": "STRICT MODE: Delay 4649s > 300s cap. Clamped to 300s window. No pool refill allowed.",
+      "search_window": [
+        1300831200,
+        1300831500
+      ]
+    },
+    "collapsed_space": {
+      "start_ts": 1300831200,
+      "end_ts": 1300917600,
+      "total_seconds": 86401,
+      "naive_space": 432005000000000,
+      "collapsed_space": 4252311616,
+      "reduction_factor": 101593.0,
+      "is_feasible": false,
+      "pids_used": 769,
+      "pid_mask": "PID % 4 == 0 in [1024..4096]"
+    },
+    "high_s_fingerprint": {
+      "total_signatures": 2,
+      "high_s_count": 2,
+      "low_s_count": 0,
+      "high_s_rate": 100.0,
+      "s_entropy_bits": 0.0,
+      "s_normalized": false,
+      "candidate_versions": [
+        "OpenSSL 0.9.8r (forced: pre-BIP62 High-S detected)"
+      ],
+      "forced_openssl_098": true,
+      "diagnosis": "2/2 signatures are High-S (100.0%). CONFIRMED: OpenSSL 0.9.8 era (pre-BIP62). Candidate versions: OpenSSL 0.9.8r (forced: pre-BIP62 High-S detected). This violates post-BIP62 normalization as expected for 2009-2011."
+    }
+  }
+}

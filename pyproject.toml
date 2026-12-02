@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "btc-wallet-fingerprinter"
+version = "3.5.0"
+description = "Reverse engineering & wallet attribution framework for Bitcoin spending transactions."
+requires-python = ">=3.8"
+license = {text = "MIT"}
+dependencies = [
+    "requests>=2.31.0",
+    "tabulate>=0.9.0",
+    "ecdsa>=0.19.0",
+]
+
+[project.scripts]
+btc-forensics = "fingerprinter:main"
+btc-forensics-gui = "gui:run_gui"
+btc-kali-toolkit = "kali_toolkit:main"
+
+[tool.setuptools]
+py-modules = ["fingerprinter", "gui", "program_analyzer", "kali_toolkit", "lucifer_datasets", "bitcoin_tools", "bip39_words"]

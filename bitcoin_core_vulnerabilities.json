@@ -1,0 +1,821 @@
+{
+  "schema_version": 1,
+  "scope": "Bitcoin Core, Bitcoin-Qt, and bitcoind CPE records plus official Bitcoin Core security advisories.",
+  "coverage_note": "Covers public NVD records returned by the Bitcoin Core query when affected CPEs match the listed products, plus links on the official advisory index. It cannot include undisclosed issues or records absent from those sources.",
+  "fetched_at": "2026-10-06T06:55:36.949321+00:00",
+  "sources": [
+    {
+      "name": "NVD CVE API",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+      "query": "keywordSearch=Bitcoin Core; CPE vendor=bitcoin; Core-family products",
+      "query_results": 37,
+      "records_loaded": 37,
+      "records_matched": 31,
+      "complete": true
+    },
+    {
+      "name": "Bitcoin Core security advisories",
+      "url": "https://bitcoincore.org/en/security-advisories/",
+      "records_loaded": 25,
+      "complete": true
+    }
+  ],
+  "records": [
+    {
+      "id": "CVE-2025-46597",
+      "title": "Bitcoin Core 0",
+      "description": "Bitcoin Core 0.13.0 through 29.x has an integer overflow.",
+      "published": "2026-03-20T16:16:16.207",
+      "last_modified": "2026-06-17T09:26:41.227",
+      "status": "Analyzed",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-46597",
+      "references": [
+        "https://bitcoincore.org/en/2025/10/24/disclose-cve-2025-46597/",
+        "https://github.com/bitcoin/bitcoin/releases"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2025/10/24/disclose-cve-2025-46597/"
+    },
+    {
+      "id": "CVE-2025-46598",
+      "title": "Bitcoin Core through 29",
+      "description": "Bitcoin Core through 29.0 allows a denial of service via a crafted transaction.",
+      "published": "2026-03-20T15:16:15.147",
+      "last_modified": "2026-06-17T09:26:41.397",
+      "status": "Analyzed",
+      "severity": "MEDIUM",
+      "cvss": 5.3,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-46598",
+      "references": [
+        "https://bitcoincore.org/en/2025/10/24/disclose-cve-2025-46598/",
+        "https://github.com/bitcoin/bitcoin/releases"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2025/10/24/disclose-cve-2025-46598/"
+    },
+    {
+      "id": "CVE-2025-54605",
+      "title": "Bitcoin Core through 29",
+      "description": "Bitcoin Core through 29.0 allows Uncontrolled Resource Consumption (issue 2 of 2).",
+      "published": "2025-10-28T17:15:37.903",
+      "last_modified": "2026-06-17T09:40:23.250",
+      "status": "Analyzed",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54605",
+      "references": [
+        "https://bitcoincore.org/en/2025/10/24/disclose-cve-2025-54605/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures",
+        "https://github.com/bitcoin/bitcoin/releases"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2025/10/24/disclose-cve-2025-54605/"
+    },
+    {
+      "id": "CVE-2025-54604",
+      "title": "Bitcoin Core through 29",
+      "description": "Bitcoin Core through 29.0 allows Uncontrolled Resource Consumption (issue 1 of 2).",
+      "published": "2025-10-28T17:15:37.337",
+      "last_modified": "2026-06-17T09:40:23.090",
+      "status": "Analyzed",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-54604",
+      "references": [
+        "https://bitcoincore.org/en/2025/10/24/disclose-cve-2025-54604/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures",
+        "https://github.com/bitcoin/bitcoin/releases"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2025/10/24/disclose-cve-2025-54604/"
+    },
+    {
+      "id": "CVE-2024-55563",
+      "title": "Bitcoin Core through 27",
+      "description": "Bitcoin Core through 27.2 allows transaction-relay jamming via an off-chain protocol attack, a related issue to CVE-2024-52913. For example, the outcome of an HTLC (Hashed Timelock Contract) can be changed because a flood of transaction traffic prevents propagation of certain Lightning channel transactions.",
+      "published": "2024-12-09T01:15:06.313",
+      "last_modified": "2026-06-17T08:11:14.723",
+      "status": "Analyzed",
+      "severity": "MEDIUM",
+      "cvss": 5.3,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-55563",
+      "references": [
+        "https://ariard.github.io",
+        "https://bitcoincore.org",
+        "https://delvingbitcoin.org/t/full-disclosure-transaction-relay-throughput-overflow-attacks-against-off-chain-protocols/1305",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures",
+        "https://gnusha.org/pi/bitcoindev/CALZpt+EptER=p+P7VN3QAb9n=dODA9_LnR9xZwWpRsdAwedv=w@mail.gmail.com/T/#u"
+      ]
+    },
+    {
+      "id": "CVE-2024-52922",
+      "title": "In Bitcoin Core before 25",
+      "description": "In Bitcoin Core before 25.1, an attacker can cause a node to not download the latest block, because there can be minutes of delay when an announcing peer stalls instead of complying with the peer-to-peer protocol specification.",
+      "published": "2024-11-18T04:15:05.083",
+      "last_modified": "2026-06-17T08:07:52.567",
+      "status": "Analyzed",
+      "severity": "MEDIUM",
+      "cvss": 6.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-52922",
+      "references": [
+        "https://bitcoincore.org/en/2024/11/05/cb-stall-hindering-propagation/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2024/11/05/cb-stall-hindering-propagation/"
+    },
+    {
+      "id": "CVE-2024-52921",
+      "title": "In Bitcoin Core before 25",
+      "description": "In Bitcoin Core before 25.0, a peer can affect the download state of other peers by sending a mutated block.",
+      "published": "2024-11-18T04:15:05.023",
+      "last_modified": "2026-06-17T08:07:52.420",
+      "status": "Analyzed",
+      "severity": "MEDIUM",
+      "cvss": 5.3,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-52921",
+      "references": [
+        "https://bitcoincore.org/en/2024/10/08/disclose-mutated-blocks-hindering-propagation/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2024/10/08/disclose-mutated-blocks-hindering-propagation/"
+    },
+    {
+      "id": "CVE-2024-52920",
+      "title": "Bitcoin Core before 0",
+      "description": "Bitcoin Core before 0.20.0 allows remote attackers to cause a denial of service (infinite loop) via a malformed GETDATA message.",
+      "published": "2024-11-18T04:15:04.960",
+      "last_modified": "2026-06-17T08:07:52.260",
+      "status": "Analyzed",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-52920",
+      "references": [
+        "https://bitcoincore.org/en/2024/07/03/disclose-getdata-cpu/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2024/07/03/disclose-getdata-cpu/"
+    },
+    {
+      "id": "CVE-2024-52919",
+      "title": "Bitcoin Core before 22",
+      "description": "Bitcoin Core before 22.0 has a CAddrMan nIdCount integer overflow and resultant assertion failure (and daemon exit) via a flood of addr messages.",
+      "published": "2024-11-18T04:15:04.890",
+      "last_modified": "2026-06-17T08:07:52.103",
+      "status": "Analyzed",
+      "severity": "MEDIUM",
+      "cvss": 6.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-52919",
+      "references": [
+        "https://bitcoincore.org/en/2024/07/31/disclose-addrman-int-overflow/",
+        "https://bitcoincore.org/en/2025/04/28/disclose-cve-2024-52919/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2024/07/31/disclose-addrman-int-overflow/"
+    },
+    {
+      "id": "CVE-2024-52917",
+      "title": "Bitcoin Core before 22",
+      "description": "Bitcoin Core before 22.0 has a miniupnp infinite loop in which it allocates memory on the basis of random data received over the network, e.g., large M-SEARCH replies from a fake UPnP device.",
+      "published": "2024-11-18T04:15:04.760",
+      "last_modified": "2026-06-17T08:07:51.720",
+      "status": "Analyzed",
+      "severity": "MEDIUM",
+      "cvss": 6.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-52917",
+      "references": [
+        "https://bitcoincore.org/en/2024/07/31/disclose-upnp-oom/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2024/07/31/disclose-upnp-oom/"
+    },
+    {
+      "id": "CVE-2024-52916",
+      "title": "Bitcoin Core before 0",
+      "description": "Bitcoin Core before 0.15.0 allows a denial of service (OOM kill of a daemon process) via a flood of minimum difficulty headers.",
+      "published": "2024-11-18T04:15:04.697",
+      "last_modified": "2026-06-17T08:07:51.537",
+      "status": "Analyzed",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-52916",
+      "references": [
+        "https://bitcoincore.org/en/2024/07/03/disclose-header-spam/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2024/07/03/disclose-header-spam/"
+    },
+    {
+      "id": "CVE-2024-52915",
+      "title": "Bitcoin Core before 0",
+      "description": "Bitcoin Core before 0.20.0 allows remote attackers to cause a denial of service (memory consumption) via a crafted INV message.",
+      "published": "2024-11-18T04:15:04.633",
+      "last_modified": "2026-06-17T08:07:51.390",
+      "status": "Analyzed",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-52915",
+      "references": [
+        "https://bitcoincore.org/en/2024/07/03/disclose-inv-buffer-blowup/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2024/07/03/disclose-inv-buffer-blowup/"
+    },
+    {
+      "id": "CVE-2024-52914",
+      "title": "In Bitcoin Core before 0",
+      "description": "In Bitcoin Core before 0.18.0, a node could be stalled for hours when processing the orphans of a crafted unconfirmed transaction.",
+      "published": "2024-11-18T04:15:04.567",
+      "last_modified": "2026-06-17T08:07:51.237",
+      "status": "Analyzed",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-52914",
+      "references": [
+        "https://bitcoincore.org/en/2024/07/03/disclose-orphan-dos/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2024/07/03/disclose-orphan-dos/"
+    },
+    {
+      "id": "CVE-2024-52913",
+      "title": "In Bitcoin Core before 0",
+      "description": "In Bitcoin Core before 0.21.0, an attacker could prevent a node from seeing a specific unconfirmed transaction, because transaction re-requests are mishandled.",
+      "published": "2024-11-18T04:15:04.500",
+      "last_modified": "2026-06-17T08:07:51.080",
+      "status": "Analyzed",
+      "severity": "MEDIUM",
+      "cvss": 5.3,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-52913",
+      "references": [
+        "https://bitcoincore.org/en/2024/07/03/disclose_already_asked_for/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2024/07/03/disclose_already_asked_for/"
+    },
+    {
+      "id": "CVE-2024-52912",
+      "title": "Bitcoin Core before 0",
+      "description": "Bitcoin Core before 0.21.0 allows a network split that is resultant from an integer overflow (calculating the time offset for newly connecting peers) and an abs64 logic bug.",
+      "published": "2024-11-18T04:15:04.443",
+      "last_modified": "2026-06-17T08:07:50.923",
+      "status": "Analyzed",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-52912",
+      "references": [
+        "https://bitcoincore.org/en/2024/07/03/disclose-timestamp-overflow/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2024/07/03/disclose-timestamp-overflow/"
+    },
+    {
+      "id": "CVE-2019-25220",
+      "title": "Bitcoin Core before 24",
+      "description": "Bitcoin Core before 24.0.1 allows remote attackers to cause a denial of service (daemon crash) via a flood of low-difficulty header chains (aka a \"Chain Width Expansion\" attack) because a node does not first verify that a presented chain has enough work before committing to store it.",
+      "published": "2024-11-18T04:15:04.107",
+      "last_modified": "2026-06-17T02:31:46.793",
+      "status": "Analyzed",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-25220",
+      "references": [
+        "https://bitcoincore.org/en/2024/09/18/disclose-headers-oom",
+        "https://bitcoincore.org/en/2024/09/18/disclose-headers-oom/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures",
+        "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2019-October/017354.html"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2024/09/18/disclose-headers-oom/"
+    },
+    {
+      "id": "CVE-2024-35202",
+      "title": "Bitcoin Core before 25",
+      "description": "Bitcoin Core before 25.0 allows remote attackers to cause a denial of service (blocktxn message-handling assertion and node exit) by including transactions in a blocktxn message that are not committed to in a block's merkle root. FillBlock can be called twice for one PartiallyDownloadedBlock instance.",
+      "published": "2024-10-10T13:15:14.077",
+      "last_modified": "2026-06-17T07:34:32.060",
+      "status": "Analyzed",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-35202",
+      "references": [
+        "https://bitcoincore.org/en/2024/10/08/disclose-blocktxn-crash/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures",
+        "https://github.com/bitcoin/bitcoin/blob/master/doc/release-notes/release-notes-25.0.md",
+        "https://github.com/bitcoin/bitcoin/pull/26898",
+        "https://github.com/bitcoin/bitcoin/releases/tag/v25.0"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2024/10/08/disclose-blocktxn-crash/"
+    },
+    {
+      "id": "CVE-2023-50428",
+      "title": "In Bitcoin Core through 26",
+      "description": "In Bitcoin Core through 26.0 and Bitcoin Knots before 25.1.knots20231115, datacarrier size limits can be bypassed by obfuscating data as code (e.g., with OP_FALSE OP_IF), as exploited in the wild by Inscriptions in 2022 and 2023. NOTE: although this is a vulnerability from the perspective of the Bitcoin Knots project, some others consider it \"not a bug.\"",
+      "published": "2023-12-09T19:15:07.977",
+      "last_modified": "2026-06-17T06:39:36.327",
+      "status": "Modified",
+      "severity": "MEDIUM",
+      "cvss": 5.3,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-50428",
+      "references": [
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures",
+        "https://github.com/bitcoin/bitcoin/blob/65c05db660b2ca1d0076b0d8573a6760b3228068/src/kernel/mempool_options.h#L46-L53",
+        "https://github.com/bitcoin/bitcoin/pull/28408#issuecomment-1844981799",
+        "https://github.com/bitcoin/bitcoin/tags",
+        "https://github.com/bitcoinknots/bitcoin/blob/aed49ce8989334c364a219a6eb016a3897d4e3d7/doc/release-notes.md",
+        "https://twitter.com/LukeDashjr/status/1732204937466032285",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures",
+        "https://github.com/bitcoin/bitcoin/blob/65c05db660b2ca1d0076b0d8573a6760b3228068/src/kernel/mempool_options.h#L46-L53",
+        "https://github.com/bitcoin/bitcoin/pull/28408#issuecomment-1844981799",
+        "https://github.com/bitcoin/bitcoin/tags",
+        "https://github.com/bitcoinknots/bitcoin/blob/aed49ce8989334c364a219a6eb016a3897d4e3d7/doc/release-notes.md",
+        "https://twitter.com/LukeDashjr/status/1732204937466032285"
+      ]
+    },
+    {
+      "id": "CVE-2023-37192",
+      "title": "Memory management and protection issues in Bitcoin Core v22 allows attackers to modify the stored sending address within the app's memory, potentially allowing them to redirect Bitcoin transactions to wallets of their own choosing",
+      "description": "Memory management and protection issues in Bitcoin Core v22 allows attackers to modify the stored sending address within the app's memory, potentially allowing them to redirect Bitcoin transactions to wallets of their own choosing.",
+      "published": "2023-07-07T00:15:10.297",
+      "last_modified": "2026-06-17T06:07:41.820",
+      "status": "Modified",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:22.0:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-37192",
+      "references": [
+        "https://bitcoin.org/en/bitcoin-core/",
+        "https://satoshihunter1.blogspot.com/2023/06/the-bitcoin-app-is-vulnerable-to-hackers.html",
+        "https://www.youtube.com/watch?v=oEl4M1oZim0",
+        "https://bitcoin.org/en/bitcoin-core/",
+        "https://satoshihunter1.blogspot.com/2023/06/the-bitcoin-app-is-vulnerable-to-hackers.html",
+        "https://www.youtube.com/watch?v=oEl4M1oZim0"
+      ]
+    },
+    {
+      "id": "CVE-2023-33297",
+      "title": "Bitcoin Core before 24",
+      "description": "Bitcoin Core before 24.1, when debug mode is not used, allows attackers to cause a denial of service (e.g., CPU consumption) because draining the inventory-to-send queue is inefficient, as exploited in the wild in May 2023.",
+      "published": "2023-05-22T05:15:09.460",
+      "last_modified": "2026-06-17T06:01:31.273",
+      "status": "Modified",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-33297",
+      "references": [
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures",
+        "https://github.com/bitcoin/bitcoin/blob/master/doc/release-notes/release-notes-24.1.md",
+        "https://github.com/bitcoin/bitcoin/issues/27586",
+        "https://github.com/bitcoin/bitcoin/issues/27623",
+        "https://github.com/bitcoin/bitcoin/pull/27610",
+        "https://github.com/dogecoin/dogecoin/issues/3243#issuecomment-1712575544",
+        "https://github.com/visualbasic6/drain",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/F2EI7SAP4QP2AJYK2JVEOO4GJ6DOBSM5/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/H3CQY277NWXY3RFCZCJ4VKT2P3ROACEJ/",
+        "https://x.com/123456/status/1711601593399828530",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures",
+        "https://github.com/bitcoin/bitcoin/blob/master/doc/release-notes/release-notes-24.1.md",
+        "https://github.com/bitcoin/bitcoin/issues/27586",
+        "https://github.com/bitcoin/bitcoin/issues/27623",
+        "https://github.com/bitcoin/bitcoin/pull/27610",
+        "https://github.com/dogecoin/dogecoin/issues/3243#issuecomment-1712575544",
+        "https://github.com/visualbasic6/drain",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/F2EI7SAP4QP2AJYK2JVEOO4GJ6DOBSM5/",
+        "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/H3CQY277NWXY3RFCZCJ4VKT2P3ROACEJ/",
+        "https://x.com/123456/status/1711601593399828530"
+      ]
+    },
+    {
+      "id": "CVE-2021-31876",
+      "title": "Bitcoin Core 0",
+      "description": "Bitcoin Core 0.12.0 through 0.21.1 does not properly implement the replacement policy specified in BIP125, which makes it easier for attackers to trigger a loss of funds, or a denial of service attack against downstream projects such as Lightning network nodes. An unconfirmed child transaction with nSequence = 0xff_ff_ff_ff, spending an unconfirmed parent with nSequence <= 0xff_ff_ff_fd, should be replaceable because there is inherited signaling by the child transaction. However, the actual PreChecks implementation does not enforce this. Instead, mempool rejects the replacement attempt of the unconfirmed child transaction.",
+      "published": "2021-05-13T22:15:07.547",
+      "last_modified": "2026-06-17T03:52:23.680",
+      "status": "Modified",
+      "severity": "MEDIUM",
+      "cvss": 6.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-31876",
+      "references": [
+        "https://bitcoinops.org/en/newsletters/2021/05/12/",
+        "https://bitcoinops.org/en/topics/replace-by-fee/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#CVE-2021-31876",
+        "https://github.com/bitcoin/bitcoin",
+        "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2021-May/018893.html",
+        "https://bitcoinops.org/en/newsletters/2021/05/12/",
+        "https://bitcoinops.org/en/topics/replace-by-fee/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#CVE-2021-31876",
+        "https://github.com/bitcoin/bitcoin",
+        "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2021-May/018893.html"
+      ]
+    },
+    {
+      "id": "CVE-2021-3401",
+      "title": "Bitcoin Core before 0",
+      "description": "Bitcoin Core before 0.19.0 might allow remote attackers to execute arbitrary code when another application unsafely passes the -platformpluginpath argument to the bitcoin-qt program, as demonstrated by an x-scheme-handler/bitcoin handler for a .desktop file or a web browser. NOTE: the discoverer states \"I believe that this vulnerability cannot actually be exploited.\"",
+      "published": "2021-02-04T05:15:13.037",
+      "last_modified": "2026-06-17T04:05:01.643",
+      "status": "Modified",
+      "severity": "CRITICAL",
+      "cvss": 9.8,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-3401",
+      "references": [
+        "https://achow101.com/2021/02/0.18-uri-vuln",
+        "https://github.com/bitcoin/bitcoin/pull/16578",
+        "https://achow101.com/2021/02/0.18-uri-vuln",
+        "https://github.com/bitcoin/bitcoin/pull/16578"
+      ]
+    },
+    {
+      "id": "CVE-2021-3195",
+      "title": "bitcoind in Bitcoin Core through 0",
+      "description": "bitcoind in Bitcoin Core through 0.21.0 can create a new file in an arbitrary directory (e.g., outside the ~/.bitcoin directory) via a dumpwallet RPC call. NOTE: this reportedly does not violate the security model of Bitcoin Core, but can violate the security model of a fork that has implemented dumpwallet restrictions",
+      "published": "2021-01-26T18:16:28.427",
+      "last_modified": "2026-06-17T04:04:49.510",
+      "status": "Modified",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-3195",
+      "references": [
+        "https://github.com/bitcoin/bitcoin/issues/20866",
+        "https://github.com/bitcoin/bitcoin/issues/20866"
+      ]
+    },
+    {
+      "id": "CVE-2020-14198",
+      "title": "Bitcoin Core 0",
+      "description": "Bitcoin Core 0.20.0 allows remote denial of service.",
+      "published": "2020-09-10T17:15:28.860",
+      "last_modified": "2026-06-17T02:54:22.483",
+      "status": "Modified",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:0.20.0:-:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-14198",
+      "references": [
+        "https://bitcoincore.org/en/2024/07/03/disclose-unbounded-banlist/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#CVE-2020-14198",
+        "https://github.com/bitcoin/bitcoin/commits/master",
+        "https://security.gentoo.org/glsa/202009-18"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2024/07/03/disclose-unbounded-banlist/"
+    },
+    {
+      "id": "CVE-2018-17145",
+      "title": "Bitcoin Core 0",
+      "description": "Bitcoin Core 0.16.x before 0.16.2 and Bitcoin Knots 0.16.x before 0.16.2 allow remote denial of service via a flood of multiple transaction inv messages with random hashes, aka INVDoS. NOTE: this can also affect other cryptocurrencies, e.g., if they were forked from Bitcoin Core after 2017-11-15.",
+      "published": "2020-09-10T17:15:25.767",
+      "last_modified": "2026-06-17T01:45:25.580",
+      "status": "Modified",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-17145",
+      "references": [
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#CVE-2018-17145",
+        "https://github.com/bitcoin/bitcoin/blob/v0.16.2/doc/release-notes.md",
+        "https://invdos.net",
+        "https://invdos.net/paper/CVE-2018-17145.pdf",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#CVE-2018-17145",
+        "https://github.com/bitcoin/bitcoin/blob/v0.16.2/doc/release-notes.md",
+        "https://invdos.net",
+        "https://invdos.net/paper/CVE-2018-17145.pdf"
+      ]
+    },
+    {
+      "id": "CVE-2017-12842",
+      "title": "Bitcoin Core before 0",
+      "description": "Bitcoin Core before 0.14 allows an attacker to create an ostensibly valid SPV proof for a payment to a victim who uses an SPV wallet, even if that payment did not actually occur. Completing the attack would cost more than a million dollars, and is relevant mainly only in situations where an autonomous system relies solely on an SPV proof for transactions of a greater dollar amount.",
+      "published": "2020-03-16T20:15:12.423",
+      "last_modified": "2026-06-17T01:04:00.873",
+      "status": "Modified",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-12842",
+      "references": [
+        "https://bitslog.wordpress.com/2018/06/09/leaf-node-weakness-in-bitcoin-merkle-tree-design/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures",
+        "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2019-February/016697.html",
+        "https://bitslog.wordpress.com/2018/06/09/leaf-node-weakness-in-bitcoin-merkle-tree-design/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures",
+        "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2019-February/016697.html"
+      ]
+    },
+    {
+      "id": "CVE-2019-15947",
+      "title": "In Bitcoin Core 0",
+      "description": "In Bitcoin Core 0.18.0, bitcoin-qt stores wallet.dat data unencrypted in memory. Upon a crash, it may dump a core file. If a user were to mishandle a core file, an attacker can reconstruct the user's wallet.dat file, including their private keys, via a grep \"6231 0500\" command.",
+      "published": "2019-09-05T17:15:12.187",
+      "last_modified": "2026-06-17T02:21:23.817",
+      "status": "Modified",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:0.18.0:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-15947",
+      "references": [
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#CVE-2019-15947",
+        "https://gist.github.com/oxagast/50a121b2df32186e0c48411859d5861b",
+        "https://github.com/bitcoin/bitcoin/issues/16824",
+        "https://security.gentoo.org/glsa/202009-18",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#CVE-2019-15947",
+        "https://gist.github.com/oxagast/50a121b2df32186e0c48411859d5861b",
+        "https://github.com/bitcoin/bitcoin/issues/16824",
+        "https://security.gentoo.org/glsa/202009-18"
+      ]
+    },
+    {
+      "id": "CVE-2018-20587",
+      "title": "Bitcoin Core 0",
+      "description": "Bitcoin Core 0.12.0 through 0.17.1 and Bitcoin Knots 0.12.0 through 0.17.x before 0.17.1.knots20181229 have Incorrect Access Control. Local users can exploit this to steal currency by binding the RPC IPv4 localhost port, and forwarding requests to the IPv6 localhost port.",
+      "published": "2019-02-11T12:29:00.250",
+      "last_modified": "2026-06-17T01:53:08.230",
+      "status": "Modified",
+      "severity": "MEDIUM",
+      "cvss": 5.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-20587",
+      "references": [
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#CVE-2018-20587",
+        "https://medium.com/%40lukedashjr/cve-2018-20587-advisory-and-full-disclosure-a3105551e78b",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#CVE-2018-20587",
+        "https://medium.com/%40lukedashjr/cve-2018-20587-advisory-and-full-disclosure-a3105551e78b"
+      ]
+    },
+    {
+      "id": "CVE-2018-17144",
+      "title": "Bitcoin Core 0",
+      "description": "Bitcoin Core 0.14.x before 0.14.3, 0.15.x before 0.15.2, and 0.16.x before 0.16.3 and Bitcoin Knots 0.14.x through 0.16.x before 0.16.3 allow a remote denial of service (application crash) exploitable by miners via duplicate input. An attacker can make bitcoind or Bitcoin-Qt crash.",
+      "published": "2018-09-19T08:29:00.333",
+      "last_modified": "2026-06-17T01:45:25.443",
+      "status": "Modified",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-17144",
+      "references": [
+        "https://bitcoincore.org/en/2018/09/18/release-0.16.3/",
+        "https://bitcoincore.org/en/2018/09/20/notice/",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures#CVE-2018-17144",
+        "https://github.com/JinBean/CVE-Extension",
+        "https://github.com/bitcoin/bitcoin/blob/v0.16.3/doc/release-notes.md",
+        "https://github.com/bitcoinknots/bitcoin/blob/v0.16.3.knots20180918/doc/release-notes.md"
+      ],
+      "official_advisory": "https://bitcoincore.org/en/2018/09/20/notice/"
+    },
+    {
+      "id": "CVE-2016-10725",
+      "title": "In Bitcoin Core before v0",
+      "description": "In Bitcoin Core before v0.13.0, a non-final alert is able to block the special \"final alert\" (which is supposed to override all other alerts) because operations occur in the wrong order. This behavior occurs in the remote network alert system (deprecated since Q1 2016). This affects other uses of the codebase, such as Bitcoin Knots before v0.13.0.knots20160814 and many altcoins.",
+      "published": "2018-07-05T22:29:00.327",
+      "last_modified": "2026-06-17T00:40:14.337",
+      "status": "Modified",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin-qt:*:*:*:*:*:*:*:*",
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*",
+        "cpe:2.3:a:bitcoin:bitcoind:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-10725",
+      "references": [
+        "https://bitcoin.org/en/posts/alert-key-and-vulnerabilities-disclosure",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures",
+        "https://github.com/JinBean/CVE-Extension",
+        "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2018-July/016189.html",
+        "https://bitcoin.org/en/posts/alert-key-and-vulnerabilities-disclosure",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures",
+        "https://github.com/JinBean/CVE-Extension",
+        "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2018-July/016189.html"
+      ]
+    },
+    {
+      "id": "CVE-2016-10724",
+      "title": "Bitcoin Core before v0",
+      "description": "Bitcoin Core before v0.13.0 allows denial of service (memory exhaustion) triggered by the remote network alert system (deprecated since Q1 2016) if an attacker can sign a message with a certain private key that had been known by unintended actors, because of an infinitely sized map. This affects other uses of the codebase, such as Bitcoin Knots before v0.13.0.knots20160814 and many altcoins.",
+      "published": "2018-07-05T22:29:00.233",
+      "last_modified": "2026-06-17T00:40:14.213",
+      "status": "Modified",
+      "severity": "HIGH",
+      "cvss": 7.5,
+      "affected_cpes": [
+        "cpe:2.3:a:bitcoin:bitcoin-qt:*:*:*:*:*:*:*:*",
+        "cpe:2.3:a:bitcoin:bitcoin_core:*:*:*:*:*:*:*:*",
+        "cpe:2.3:a:bitcoin:bitcoind:*:*:*:*:*:*:*:*"
+      ],
+      "source": "NVD",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-10724",
+      "references": [
+        "https://bitcoin.org/en/posts/alert-key-and-vulnerabilities-disclosure",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures",
+        "https://github.com/JinBean/CVE-Extension",
+        "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2018-July/016189.html",
+        "https://bitcoin.org/en/posts/alert-key-and-vulnerabilities-disclosure",
+        "https://en.bitcoin.it/wiki/Common_Vulnerabilities_and_Exposures",
+        "https://github.com/JinBean/CVE-Extension",
+        "https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2018-July/016189.html"
+      ]
+    },
+    {
+      "id": "CVE-2024-52918",
+      "title": "CVE-2024-52918 - Crash using malicious BIP72 URI",
+      "description": "Official Bitcoin Core security advisory; see source for details.",
+      "published": "",
+      "last_modified": "",
+      "status": "advisory",
+      "severity": "",
+      "cvss": null,
+      "affected_cpes": [],
+      "source": "Bitcoin Core advisory",
+      "url": "https://bitcoincore.org/en/2024/07/03/disclose-bip70-crash/",
+      "references": [
+        "https://bitcoincore.org/en/2024/07/03/disclose-bip70-crash/"
+      ]
+    },
+    {
+      "id": "CVE-2024-52911",
+      "title": "CVE-2024-52911 - Script Interpreter Remote Crash",
+      "description": "Official Bitcoin Core security advisory; see source for details.",
+      "published": "",
+      "last_modified": "",
+      "status": "advisory",
+      "severity": "",
+      "cvss": null,
+      "affected_cpes": [],
+      "source": "Bitcoin Core advisory",
+      "url": "https://bitcoincore.org/en/2026/05/05/disclose-cve-2024-52911/",
+      "references": [
+        "https://bitcoincore.org/en/2026/05/05/disclose-cve-2024-52911/"
+      ]
+    },
+    {
+      "id": "CVE-2017-18350",
+      "title": "Disclosure of CVE-2017-18350",
+      "description": "Official Bitcoin Core security advisory; see source for details.",
+      "published": "",
+      "last_modified": "",
+      "status": "advisory",
+      "severity": "",
+      "cvss": null,
+      "affected_cpes": [],
+      "source": "Bitcoin Core advisory",
+      "url": "https://bitcoincore.org/en/2019/11/08/CVE-2017-18350/",
+      "references": [
+        "https://bitcoincore.org/en/2019/11/08/CVE-2017-18350/"
+      ]
+    },
+    {
+      "id": "CVE-2015-3641",
+      "title": "Disclosure of CVE-2015-3641",
+      "description": "Official Bitcoin Core security advisory; see source for details.",
+      "published": "",
+      "last_modified": "",
+      "status": "advisory",
+      "severity": "",
+      "cvss": null,
+      "affected_cpes": [],
+      "source": "Bitcoin Core advisory",
+      "url": "https://bitcoincore.org/en/2024/07/03/disclose_receive_buffer_oom/",
+      "references": [
+        "https://bitcoincore.org/en/2024/07/03/disclose_receive_buffer_oom/"
+      ]
+    },
+    {
+      "id": "CVE-2015-20111",
+      "title": "CVE-2015-20111 - Remote code execution due to bug in miniupnpc",
+      "description": "Official Bitcoin Core security advisory; see source for details.",
+      "published": "",
+      "last_modified": "",
+      "status": "advisory",
+      "severity": "",
+      "cvss": null,
+      "affected_cpes": [],
+      "source": "Bitcoin Core advisory",
+      "url": "https://bitcoincore.org/en/2024/07/03/disclose_upnp_rce/",
+      "references": [
+        "https://bitcoincore.org/en/2024/07/03/disclose_upnp_rce/"
+      ]
+    },
+    {
+      "id": "ADVISORY-HTTPS-BITCOINCORE-ORG-EN-2024-10-08-DISCLOSE-LARGE-INV-TO-SEND",
+      "title": "Disclosure of DoS due to inv-to-send sets growing too large",
+      "description": "Official Bitcoin Core security advisory; see source for details.",
+      "published": "",
+      "last_modified": "",
+      "status": "advisory",
+      "severity": "",
+      "cvss": null,
+      "affected_cpes": [],
+      "source": "Bitcoin Core advisory",
+      "url": "https://bitcoincore.org/en/2024/10/08/disclose-large-inv-to-send/",
+      "references": [
+        "https://bitcoincore.org/en/2024/10/08/disclose-large-inv-to-send/"
+      ]
+    }
+  ]
+}

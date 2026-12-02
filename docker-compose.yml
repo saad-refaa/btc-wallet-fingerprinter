@@ -1,0 +1,25 @@
+services:
+  btc-forensics:
+    build: .
+    container_name: btc-forensics-engine
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    environment:
+      - TZ=UTC
+      - BTC_FORENSICS_QUIET=1
+    volumes:
+      - ./reports:/opt/btc-forensics/reports
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  btc-forensics-cli:
+    image: btc-forensics-engine:latest
+    profiles: ["cli"]
+    entrypoint: ["python", "fingerprinter.py"]
+    volumes:
+      - ./reports:/opt/btc-forensics/reports

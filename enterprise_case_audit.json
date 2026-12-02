@@ -1,0 +1,19 @@
+{
+  "profile": "Deterministic differential audit",
+  "creation_date": "2011-03-22",
+  "T_fund": 1300835849,
+  "funding_txid": "c904a33ac3fa6fd2f7be967bedea371cbbddae4941b5f3ce41c05f80cb52d8fd",
+  "spend_txids": [
+    "56809a7908a051ad9112de2ac50870195eee1b97c330c2784e562738d17d5442",
+    "7e42304ed68e814d6db46697d06b0d15658491af621a8f5693732f2ecd5c6975"
+  ],
+  "target_pubkey": "04dc2f6ef3189205ccbe71848160ab99fe7d8c84e101b6162746bfbf3e07eca9f337beac488621cd920c6fea2d2ff84070b5ba6e138fa6b12df5509673994276c9",
+  "audit": {
+    "status": "independent",
+    "r_match": false,
+    "delta": null,
+    "private_key_recovered": false,
+    "evidence_quality": "no-proven-correlation"
+  },
+  "verdict": "r1 != r2: no nonce reuse detected (different k values used)."
+}

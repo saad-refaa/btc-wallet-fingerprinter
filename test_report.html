@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTC-Forensics-Engine v3.2 - Forensic Analysis Report</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        :root { --bg: #1e1e2e; --card: #2a2a3c; --fg: #cdd6f4; --fg-dim: #7f849c; --accent: #89b4fa; --success: #a6e3a1; --warn: #f9e2af; --error: #f38ba8; --border: #45475a; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header { text-align: center; padding: 2rem 0; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+        h1 { color: var(--accent); font-size: 2rem; margin-bottom: 0.5rem; }
+        .subtitle { color: var(--fg-dim); font-size: 1.1rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+        .card h2 { color: var(--accent); font-size: 1.2rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+        .stat { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+        .stat:last-child { border-bottom: none; }
+        .stat-label { color: var(--fg-dim); }
+        .stat-value { font-weight: 600; }
+        .stat-value.high { color: var(--success); }
+        .stat-value.mid { color: var(--warn); }
+        .stat-value.low { color: var(--error); }
+        .chart-container { height: 300px; margin-top: 1rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { color: var(--accent); background: var(--card); }
+        tr:hover { background: rgba(137, 180, 250, 0.05); }
+        .badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 500; }
+        .badge-high { background: rgba(166, 227, 161, 0.2); color: var(--success); }
+        .badge-mid { background: rgba(249, 226, 175, 0.2); color: var(--warn); }
+        .badge-low { background: rgba(243, 138, 168, 0.2); color: var(--error); }
+        .section { margin-bottom: 2rem; }
+        .fingerprint-list { display: grid; gap: 0.5rem; }
+        .fingerprint-item { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; }
+        .fingerprint-field { font-weight: 600; color: var(--accent); }
+        .fingerprint-value { color: var(--fg-dim); font-family: monospace; font-size: 0.9rem; margin-top: 0.25rem; }
+        .footer { text-align: center; padding: 2rem; color: var(--fg-dim); border-top: 1px solid var(--border); }
+        .disclaimer { font-size: 0.9rem; opacity: 0.8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>BTC-Forensics-Engine v3.2</h1>
+            <p class="subtitle">Forensic Analysis Report — a1075db55d416d3c...</p>
+            <p class="subtitle">2010-05-22 18:16:31 UTC | Block 57043</p>
+        </header>
+
+        <div class="section">
+            <h2 style="color: var(--accent); margin-bottom: 1rem;">Executive Summary</h2>
+            <div class="grid">
+                <div class="card">
+                    <h2>Transaction</h2>
+                    <div class="stat"><span class="stat-label">TxID</span><span class="stat-value">a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d</span></div>
+                    <div class="stat"><span class="stat-label">Timestamp</span><span class="stat-value">2010-05-22 18:16:31 UTC</span></div>
+                    <div class="stat"><span class="stat-label">Block Height</span><span class="stat-value">57043</span></div>
+                    <div class="stat"><span class="stat-label">Fee</span><span class="stat-value">99000000 sat</span></div>
+                    <div class="stat"><span class="stat-label">VSize</span><span class="stat-value">N/A vB</span></div>
+                    <div class="stat"><span class="stat-label">Version / Locktime</span><span class="stat-value">1 / 0</span></div>
+                </div>
+                <div class="card">
+                    <h2>Wallet Attribution</h2>
+                    <div class="stat"><span class="stat-label">Top Match</span><span class="stat-value high">Bitcoin-Qt / Satoshi Client</span></div>
+                    <div class="stat"><span class="stat-label">Confidence</span><span class="stat-value high">97.8%</span></div>
+                    <div class="stat"><span class="stat-label">Creation Date</span><span class="stat-value">2010-05-22</span></div>
+                    <div class="stat"><span class="stat-label">Creation Era</span><span class="stat-value">Bitcoin-Qt Monopoly</span></div>
+                    <div class="stat"><span class="stat-label">Inputs / Outputs</span><span class="stat-value">131 / 1</span></div>
+                </div>
+                <div class="card">
+                    <h2>Signature Profile</h2>
+                    <div class="stat"><span class="stat-label">PubKey Type</span><span class="stat-value">Uncompressed (65 bytes, prefix 0x04)</span></div>
+                    <div class="stat"><span class="stat-label">SIGHASH</span><span class="stat-value">SIGHASH_ALL</span></div>
+                    <div class="stat"><span class="stat-label">Low-S (BIP-62)</span><span class="stat-value error">No (High-S)</span></div>
+                    <div class="stat"><span class="stat-label">Nonce Entropy</span><span class="stat-value">0.9704</span></div>
+                    <div class="stat"><span class="stat-label">BIP-69</span><span class="stat-value">N/A (Pre-BIP69 Era: before 2015)</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 style="color: var(--accent); margin-bottom: 1rem;">Wallet Probability Matrix</h2>
+            <div class="card">
+                <canvas id="walletChart" class="chart-container"></canvas>
+                <table>
+                    <thead><tr><th>Wallet</th><th>Confidence</th><th>Justification</th></tr></thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td>Bitcoin-Qt / Satoshi Client</td>
+                            <td><span class="badge badge-low">97.8%</span></td>
+                            <td>EXCLUSIVE: Uncompressed pubkey + High-S = Bitcoin-Qt (OpenSSL 0.9.8 only); Locktime 0 - legacy default; No SegWit; HISTO...</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>Unknown / Custom SDK</td>
+                            <td><span class="badge badge-low">2.2%</span></td>
+                            <td>Baseline - unrecognized SDK</td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 style="color: var(--accent); margin-bottom: 1rem;">OS Distribution</h2>
+            <div class="grid">
+                <div class="card">
+                    <canvas id="osChart" class="chart-container"></canvas>
+                </div>
+                <div class="card">
+                    <h2>Distribution</h2>
+                    <div class="stat"><span class="stat-label">Windows</span><span class="stat-value">82.0%</span></div>
+                    <div class="stat"><span class="stat-label">Linux</span><span class="stat-value">13.0%</span></div>
+                    <div class="stat"><span class="stat-label">macOS</span><span class="stat-value">5.0%</span></div>
+                    <p style="margin-top: 1rem; color: var(--fg-dim); font-size: 0.9rem;">On-chain data contains NO direct OS headers. Figures from historical download telemetry.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 style="color: var(--accent); margin-bottom: 1rem;">Codebase Matches</h2>
+            <div class="card">
+                <table>
+                    <thead><tr><th>Wallet / Codebase</th><th>Match %</th><th>Language</th><th>Version</th></tr></thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td>Bitcoin-Qt / Satoshi Client (C++)</td>
+                            <td><span class="badge badge-high">33.3%</span></td>
+                            <td>C++</td>
+                            <td>0.1.0 - 0.8.6</td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+                
+                <div style="margin-top: 1rem;">
+                    <strong>Top Match Source Refs:</strong>
+                    <ul style="margin-top: 0.5rem; color: var(--fg-dim);">
+                        
+                        <li>CWallet::CreateTransaction() in src/wallet.cpp</li>
+                        
+                        <li>SignatureHash() in src/script/interpreter.cpp</li>
+                        
+                        <li>key.cpp - ECDSA sign with OpenSSL 0.9.8 RAND_bytes</li>
+                        
+                        <li>main.cpp - nLockTime set to 0 (pre-0.9)</li>
+                        
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 style="color: var(--accent); margin-bottom: 1rem;">Extracted Fingerprints</h2>
+            <div class="fingerprint-list">
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">output_type</div>
+                    <div class="fingerprint-value">Output type: p2pkh (x1)</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">input_type</div>
+                    <div class="fingerprint-value">Input type: Unknown (p2pkh) (x131)</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">locktime</div>
+                    <div class="fingerprint-value">nLockTime is 0 - no anti-fee-sniping. Consistent with MultiBit, Blockchain.info, early Bitcoin-Qt.</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">sequence</div>
+                    <div class="fingerprint-value">All sequence 0xFFFFFFFF (final). Legacy client pattern.</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">witness</div>
+                    <div class="fingerprint-value">No SegWit witness data. Pre-SegWit style.</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">fee</div>
+                    <div class="fingerprint-value">Fee: 99000000 satoshis</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">fee_consistency</div>
+                    <div class="fingerprint-value">Fee consistent with input-output delta (no unusual coinbase)</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">io_pattern</div>
+                    <div class="fingerprint-value">High input count (131) - possible consolidation or coinjoin</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">utxo_age</div>
+                    <div class="fingerprint-value">UTXO type: round_amount at block 57043</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">pubkey_type</div>
+                    <div class="fingerprint-value">Public Key Format: Uncompressed (65 bytes, prefix 0x04)</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">bip69</div>
+                    <div class="fingerprint-value">BIP-69 Sorting: N/A (Pre-BIP69 Era: before 2015)</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">sighash</div>
+                    <div class="fingerprint-value">Signature SIGHASH: SIGHASH_ALL</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">low_s</div>
+                    <div class="fingerprint-value">BIP-62 Low-S Compliance: No (legacy High-S)</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">nonce_assessment</div>
+                    <div class="fingerprint-value">Nonce Generation: High entropy - consistent with RFC 6979 deterministic nonce</div>
+                </div>
+                
+                
+                
+                <div class="fingerprint-item">
+                    <div class="fingerprint-field">nonce_entropy</div>
+                    <div class="fingerprint-value">Nonce Shannon Entropy: 0.9704</div>
+                </div>
+                
+                
+            </div>
+        </div>
+
+        <div class="footer">
+            <p class="disclaimer">DISCLAIMER: Results are probabilistic heuristics, NOT proof.</p>
+            <p class="disclaimer">Wallet attribution can be spoofed by key imports, address reuse, custom tx construction, or running multiple wallets.</p>
+            <p>Generated by BTC-Forensics-Engine v3.2 on 2026-08-20 12:41:36</p>
+        </div>
+    </div>
+
+    <script>
+        // Wallet Probability Chart
+        const walletCtx = document.getElementById('walletChart').getContext('2d');
+        new Chart(walletCtx, {
+            type: 'bar',
+            data: {
+                labels: ["Bitcoin-Qt / Satoshi Client", "Unknown / Custom SDK"],
+                datasets: [{
+                    label: 'Confidence %',
+                    data: [97.8, 2.2],
+                    backgroundColor: ["#a6e3a1", "#f38ba8"],
+                    borderColor: ["#58a651", "#c53f5a"],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { x: { beginAtZero: true, max: 100, grid: { color: 'rgba(69,71,90,0.5)' }, ticks: { color: '#7f849c' } }, y: { grid: { display: false }, ticks: { color: '#cdd6f4' } } }
+            }
+        });
+
+        // OS Distribution Chart
+        const osCtx = document.getElementById('osChart').getContext('2d');
+        new Chart(osCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Windows', 'Linux', 'macOS'],
+                datasets: [{
+                    data: [82.0, 13.0, 5.0],
+                    backgroundColor: ['#89b4fa', '#a6e3a1', '#f9e2af'],
+                    borderColor: ['#589bd8', '#58a651', '#c9b45a'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { color: '#cdd6f4', font: { size: 14 } } } },
+                cutout: '60%'
+            }
+        });
+    </script>
+</body>
+</html>
