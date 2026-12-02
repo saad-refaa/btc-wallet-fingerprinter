@@ -1,25 +1,29 @@
+```markdown
 # BTC Wallet Fingerprinter
 
-أداة مفتوحة المصدر لتحليل معاملات Bitcoin المنشورة على البلوكشين واستخراج مؤشرات تقنية قد تساعد في فهم أسلوب إنشاء المعاملة والبرنامج أو المحفظة المحتمل استخدامها. تجمع بين تحليل بيانات المعاملة والتواقيع وبُنى النصوص، مع إعادة بناء تاريخية للمعاملات القديمة.
+An open-source Python tool for analyzing published Bitcoin blockchain transactions and extracting technical indicators that may help identify transaction characteristics, wallet behavior, and likely software patterns.
 
-> **تنبيه:** النتائج مبنية على مؤشرات احتمالية وليست إثباتًا لهوية صاحب المحفظة أو البرنامج المستخدم. لا تُدخل عبارات الاسترداد أو المفاتيح الخاصة أو ملفات المحافظ التي لا تملكها أو ليس لديك تصريح بتحليلها. استخدم الأداة لأغراض تعليمية أو جنائية مصرّح بها فقط.
+> **Disclaimer:** Results are based on probabilistic heuristics and are not proof of wallet ownership or the software used. Use this project only for authorized forensic, educational, and defensive research.
 
-## المزايا
+## Features
 
-- تحليل بيانات معاملة Bitcoin وخصائصها الأساسية: المدخلات والمخرجات والرسوم والوقت وارتفاع الكتلة.
-- فحص بنية التوقيع وDER، نوع المفتاح العام، نوع SIGHASH ومؤشرات Low-S.
-- استخراج مؤشرات مثل نوع النص البرمجي، ترتيب BIP-69، locktime، تسلسل المدخلات، RBF وأنماط المدخلات/المخرجات.
-- مقارنة المؤشرات بقواعد بيانات بصمات محافظ مع مراعاة تاريخ إصدار المحفظة.
-- واجهة رسومية لتحليل المعاملات وإعادة البناء التاريخي، وتصدير التقارير إلى JSON وCSV.
-- وضع سطر أوامر لتشغيل التحليل وتصدير تقارير JSON أو Excel أو YARA أو Graphviz DOT.
+- Fetch and analyze Bitcoin transactions.
+- Inspect transaction inputs, outputs, fees, locktime, block height, and timestamps.
+- Parse ECDSA/DER signatures and public-key formats.
+- Detect Low-S, BIP-69, RBF, SegWit, Taproot, and common transaction patterns.
+- Reconstruct historical transaction and wallet context.
+- Analyze spend chains and cross-transaction signatures.
+- Export JSON, CSV, Excel, YARA, and Graphviz reports.
+- Run through a desktop GUI or command-line interface.
+- Provide optional Docker and REST API deployment.
 
-## المتطلبات
+## Requirements
 
-- Python 3.8 أو أحدث.
-- اتصال بالإنترنت عند جلب بيانات المعاملة من مزوّدي واجهات البلوكشين.
-- Tkinter لتشغيل الواجهة الرسومية. غالبًا يأتي مع Python، وقد يحتاج تثبيتًا منفصلًا على بعض توزيعات Linux.
+- Python 3.8 or newer
+- Internet access for blockchain API queries
+- Tkinter for the desktop GUI
 
-## التثبيت
+## Installation
 
 ```bash
 git clone https://github.com/saad-refaa/btc-wallet-fingerprinter.git
@@ -27,40 +31,46 @@ cd btc-wallet-fingerprinter
 python -m venv .venv
 ```
 
-فعّل البيئة الافتراضية:
+Activate the virtual environment:
 
 ```bash
 # Linux / macOS
 source .venv/bin/activate
+```
 
+```powershell
 # Windows PowerShell
 .venv\Scripts\Activate.ps1
 ```
 
-ثم ثبّت الاعتماديات:
+Install dependencies:
 
 ```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-## التشغيل
+Alternatively, install the project:
 
-### واجهة سطر الأوامر
+```bash
+python -m pip install .
+```
 
-مرّر تاريخ السياق (مثل تاريخ أول معاملة واردة للمحفظة، بصيغة `YYYY-MM-DD`) ومعرّف معاملة الإنفاق (TxID من 64 خانة hex):
+## Command-Line Usage
+
+Run the CLI with a context date and a 64-character hexadecimal transaction ID:
 
 ```bash
 python fingerprinter.py 2010-05-22 <TXID>
 ```
 
-لحفظ التقرير بصيغة JSON:
+Export the analysis as JSON:
 
 ```bash
 python fingerprinter.py 2010-05-22 <TXID> --json report.json
 ```
 
-يمكن أيضًا طلب تصدير Excel أو قواعد YARA أو ملف DOT عند توفر الاعتماديات اللازمة:
+Export multiple report formats:
 
 ```bash
 python fingerprinter.py 2010-05-22 <TXID> \
@@ -70,27 +80,90 @@ python fingerprinter.py 2010-05-22 <TXID> \
   --dot transaction-flow.dot
 ```
 
-اعرض خيارات التشغيل المتاحة:
+Display available options:
 
 ```bash
 python fingerprinter.py --help
 ```
 
-### الواجهة الرسومية
+## Desktop GUI
+
+Start the graphical interface:
 
 ```bash
 python gui.py
 ```
 
-أدخل TxID صالحًا وتاريخ السياق في تبويب تحليل المعاملة، ثم اختر **Fetch & Reconstruct**. يتطلب هذا التحليل اتصالًا بالإنترنت للوصول إلى بيانات البلوكشين. استخدم أزرار التصدير داخل الواجهة لحفظ النتائج.
+On Windows, it can also be launched with:
 
-## ملاحظات حول النتائج والخصوصية
+```bash
+run_gui.bat
+```
 
-- قد تتغير النتائج بين مزوّدي البيانات أو عند نقص بيانات المعاملة.
-- نسب المطابقة تقديرات heuristic وليست تأكيدًا للمحفظة أو للمستخدم.
-- بيانات البلوكشين عامة؛ مع ذلك، تجنّب نشر تقارير تحتوي على معلومات قد تربط نشاطًا ماليًا بأشخاص.
-- لا تشارك أو تلصق عبارة استرداد أو مفتاحًا خاصًا في الأداة أو في سجلاتها.
+Enter a valid Bitcoin transaction ID and an estimated context date, then select **Fetch & Reconstruct**.
 
-## الترخيص
+## Docker Usage
 
-المشروع مرخّص بموجب [MIT License](LICENSE).
+Build and start the web API:
+
+```bash
+docker compose up --build
+```
+
+The API will be available at:
+
+```text
+http://localhost:8080
+```
+
+Check its health endpoint:
+
+```bash
+curl http://localhost:8080/health
+```
+
+## API Usage
+
+Start the API directly:
+
+```bash
+python -m uvicorn fingerprinter:create_app --factory --host 0.0.0.0 --port 8080
+```
+
+Submit an analysis request:
+
+```bash
+curl -X POST http://localhost:8080/analyze \
+  -H "Content-Type: application/json" \
+  -d '{
+    "creation_date": "2010-05-22",
+    "outgoing_txid": "<64_CHARACTER_TXID>"
+  }'
+```
+
+## Testing
+
+Run the test suite:
+
+```bash
+python -m unittest discover
+```
+
+Or run an individual test module:
+
+```bash
+python -m pytest test_comprehensive.py
+```
+
+## Important Notes
+
+- Network access and public blockchain API availability are required for live analysis.
+- Attribution results are probabilistic and can be affected by imported keys, custom transaction construction, address reuse, or multisignature and privacy protocols.
+- Blockchain data is public, but analysis reports should be handled carefully to avoid exposing sensitive connections or personal activity.
+- Never place seed phrases, private keys, wallet passwords, or protected wallet files in issue reports or public repositories.
+- The project is intended for legitimate blockchain forensics, defensive research, and authorized investigations.
+
+## License
+
+This project is licensed under the MIT License.
+```
